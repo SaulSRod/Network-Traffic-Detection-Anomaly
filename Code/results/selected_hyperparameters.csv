@@ -1,0 +1,4 @@
+Model,Parameters,Default,Balanced Accuracy,Accuracy,Precision,Recall,F1 Score,False Positive Rate,Selected
+Majority Class,{},True,0.5,0.683969769291965,0.683969769291965,1.0,0.8123302232195583,1.0,True
+Logistic Regression,{'classifier__C': 10.0},False,0.9072948400576315,0.9364984657347426,0.9254266344580379,0.9866655589249367,0.955065441605179,0.17207587880967365,True
+Random Forest,"{'classifier__max_depth': None, 'classifier__min_samples_leaf': 1}",True,0.9442625701345736,0.955279008978293,0.9609506248719525,0.9742034644622606,0.9675316638475184,0.08567832419311337,True

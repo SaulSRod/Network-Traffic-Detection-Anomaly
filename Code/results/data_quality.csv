@@ -1,0 +1,3 @@
+,Records,Columns,Missing values,Additional duplicate records,Duplicate percentage
+train,175341.0,45.0,0.0,67601.0,38.55401759999088
+test,82332.0,45.0,0.0,26387.0,32.04950687460526

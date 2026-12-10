@@ -1,0 +1,4 @@
+,True Negatives,False Positives,False Negatives,True Positives
+Majority Class,0,37000,0,45332
+Logistic Regression,22684,14316,1273,44059
+Random Forest,27118,9882,668,44664
