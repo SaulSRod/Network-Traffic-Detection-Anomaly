@@ -32,41 +32,6 @@ Network-Traffic-Anomaly-Detection/
 
 Note: The `results/` and `figures/` directories are created automatically if they don't already exist when run_project.py is executed.
 
-## Requirements
-
-- Python 3 with the dependencies listed below (the scripts were run using Python 3.14.7).
-- Docker Desktop with Docker Compose, running locally for the PostgreSQL workflow.
-- Sufficient disk space and memory for the datasets, database, and model training.
-
-Python dependencies:
-
-- pandas
-- numpy
-- matplotlib
-- seaborn
-- scikit-learn
-- SQLAlchemy
-- psycopg2-binary
-
-No API keys are required. PostgreSQL is provided by the Docker container, so a separate PostgreSQL installation is not required.
-
-## Setup Instructions (Windows / PowerShell)
-
-Open a terminal in the Code/Network-Traffic-Anomaly-Detection/ directory containing run_project.py. Creating a virtual environment is recommended. Install the required packages using the following commands:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-The commands below use `python` for readability. Activate the virtual environment first, or replace `python` with `.\.venv\Scripts\python.exe` in every command if activation is unavailable.
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Make sure both original CSV files are in `data/raw/` before continuing. Start Docker Desktop and wait until the Docker engine is running.
-
 ## Running the Project
 
 ### Full workflow (recommended way to run the project)
@@ -76,6 +41,8 @@ From the project root, run:
 ```powershell
 python run_project.py
 ```
+
+Note: Ensure that Docker Desktop is installed and running, all required Python dependencies are installed, and both CSV datasets are located in data/raw/ before running the script. If the user does not have Docker installed or does not wish to set it up, a CSV-only execution method is provided below under "Alternative execution options."
 
 This script performs the following steps:
 
@@ -143,6 +110,42 @@ docker compose stop
 ```
 
 The supplied Compose configuration uses local-only trust authentication for development. Re-running the ETL replaces the contents of this project's `network_traffic` table; use a dedicated project database. Do not delete the Docker volume unless you intend to remove the stored data.
+
+
+## Requirements
+
+- Python 3 with the dependencies listed below (the scripts were run using Python 3.14.7).
+- Docker Desktop with Docker Compose, running locally for the PostgreSQL workflow.
+- Sufficient disk space and memory for the datasets, database, and model training.
+
+Python dependencies:
+
+- pandas
+- numpy
+- matplotlib
+- seaborn
+- scikit-learn
+- SQLAlchemy
+- psycopg2-binary
+
+No API keys are required. PostgreSQL is provided by the Docker container, so a separate PostgreSQL installation is not required.
+
+## Setup Instructions (Windows / PowerShell)
+
+Open a terminal in the Code/Network-Traffic-Anomaly-Detection/ directory containing run_project.py. Creating a virtual environment is recommended. Install the required packages using the following commands:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+The commands below use `python` for readability. Activate the virtual environment first, or replace `python` with `.\.venv\Scripts\python.exe` in every command if activation is unavailable.
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Make sure both original CSV files are in `data/raw/` before continuing. Start Docker Desktop and wait until the Docker engine is running.
 
 ## Generated Outputs
 
