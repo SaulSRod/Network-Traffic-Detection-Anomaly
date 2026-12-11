@@ -9,25 +9,23 @@ Python is used for data processing, exploratory data analysis, model training, a
 The following is the expected layout for running the project. Keep the Python scripts, Docker Compose file, and `data/` and `database/` directories together.
 
 ```text
-Network-Traffic-Anomaly-Detection/
-├── CS439 Final Project Report.pdf
-├── README.md
+Network-Traffic-Detection-Anomaly/
 ├── .gitignore
+├── README.md
+├── requirements.txt
 └── Code/
-    └── Network-Traffic-Anomaly-Detection/
-        ├── requirements.txt
-        ├── docker-compose.yml
-        ├── run_etl.py
-        ├── run_project.py
-        ├── data/
-        │   └── raw/
-        │       ├── UNSW_NB15_training-set.csv
-        │       └── UNSW_NB15_testing-set.csv
-        ├── database/
-        │   ├── database.sql
-        │   └── queries.sql
-        ├── results/     # Generated CSV results
-        └── figures/     # Generated plots and report tables
+    ├── data/
+    │   └── raw/
+    │       ├── UNSW_NB15_training-set.csv
+    │       └── UNSW_NB15_testing-set.csv
+    ├── database/
+    │   ├── database.sql
+    │   └── queries.sql
+    ├── figures/
+    ├── results/
+    ├── docker-compose.yml
+    ├── run_etl.py
+    └── run_project.py
 ```
 
 Note: The `results/` and `figures/` directories are created automatically if they don't already exist when run_project.py is executed.
@@ -36,7 +34,7 @@ Note: The `results/` and `figures/` directories are created automatically if the
 
 ### Full workflow (recommended way to run the project)
 
-From the project root, run:
+From the project's `Code/` directory, run:
 
 ```powershell
 python run_project.py
@@ -132,7 +130,7 @@ No API keys are required. PostgreSQL is provided by the Docker container, so a s
 
 ## Setup Instructions (Windows / PowerShell)
 
-Open a terminal in the Code/Network-Traffic-Anomaly-Detection/ directory containing run_project.py. Creating a virtual environment is recommended. Install the required packages using the following commands:
+Open a terminal in the `Code/` directory containing run_project.py. Creating a virtual environment is recommended. Install the required packages using the following commands:
 
 ```powershell
 python -m venv .venv
